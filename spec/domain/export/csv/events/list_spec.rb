@@ -1,6 +1,6 @@
 # encoding: utf-8
 
-#  Copyright (c) 2012-2015, Pfadibewegung Schweiz. This file is part of
+#  Copyright (c) 2012-2026, Pfadibewegung Schweiz. This file is part of
 #  hitobito_youth and licensed under the Affero General Public License version 3
 #  or later. See the COPYING file at the top-level directory or at
 #  https://github.com/hitobito/hitobito_youth.
@@ -24,7 +24,7 @@ describe Export::Tabular::Events::List do
     its([1]) { is_expected.to eq 'TopGroup' }
     its([5]) { is_expected.to eq 'Qualifikationen erfasst' }
     its([6]) { is_expected.to eq 'somewhere' }
-    its([35]) { is_expected.to eq '7.0' } # training_days
+    its([41]) { is_expected.to eq '7.0' } # training_days
   end
 
   context 'with participant counts' do
