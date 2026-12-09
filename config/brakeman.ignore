@@ -1,0 +1,28 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "0ee958ccc1a2078f7a2f524b80dcc3235de28d985beadc0eed9526b8d47b3ea2",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/domain/events/filter/bsv/date_range.rb",
+      "line": 40,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "courses.where(\"(event_dates.finish_at IS NULL AND event_dates.start_at #{operator} ?) OR (event_dates.finish_at #{operator} ?)\", date, date)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Events::Filter::Bsv::DateRange",
+        "method": "date_range_condition"
+      },
+      "user_input": "operator",
+      "confidence": "Weak",
+      "cwe_id": [
+        89
+      ],
+      "note": "Only the fixed comparison operators >= and <= are interpolated, no request input."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}
