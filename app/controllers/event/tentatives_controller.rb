@@ -100,18 +100,22 @@ class Event::TentativesController < ApplicationController
     event
       .participations
       .where(state: "tentative")
-      # rubocop:todo Layout/LineLength
-      .joins("LEFT OUTER JOIN #{Person.quoted_table_name} people " \
-        "ON #{Event::Participation.quoted_table_name}.participant_type = '#{Person.sti_name}' " \
-        "AND #{Event::Participation.quoted_table_name}.participant_id = #{Person.quoted_table_name}.id")
-      # rubocop:enable Layout/LineLength
-      .joins("LEFT OUTER JOIN #{Group.quoted_table_name} " \
-        "ON #{Group.quoted_table_name}.id = #{Person.quoted_table_name}.primary_group_id")
-      .joins("LEFT OUTER JOIN #{Group.quoted_table_name} layer_groups " \
-        "ON #{Group.quoted_table_name}.layer_group_id = layer_groups.id")
+      .with_person_participants
+      .joins(primary_group_join)
+      .joins(layer_group_join)
       .group("layer_groups.id", "layer_groups.name")
       .order("layer_groups.lft")
       .count
+  end
+
+  def primary_group_join
+    "LEFT OUTER JOIN #{Group.quoted_table_name} " \
+      "ON #{Group.quoted_table_name}.id = #{Person.quoted_table_name}.primary_group_id"
+  end
+
+  def layer_group_join
+    "LEFT OUTER JOIN #{Group.quoted_table_name} layer_groups " \
+      "ON #{Group.quoted_table_name}.layer_group_id = layer_groups.id"
   end
 
   def render_tabular(format, entries)
