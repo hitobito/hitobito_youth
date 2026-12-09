@@ -25,6 +25,7 @@ rubocop-results.xml
 config/environment.rb
 
 .envrc
+.ruby-version
 .tool-versions
 .nvimrc
 tags
