@@ -9,6 +9,11 @@ describe Event::ParticipationsController do
   let(:group) { course.groups.first }
   let(:course) { Fabricate(:youth_course, groups: [groups(:top_layer)]) }
   let(:participation) { assigns(:participation).reload }
+  let(:applied_participation) do
+    Fabricate(:youth_participation,
+      event: course,
+      application: Fabricate(:youth_application, priority_1: course))
+  end
 
   context "without current user" do
     let(:user) { people(:bottom_member) }
@@ -16,6 +21,35 @@ describe Event::ParticipationsController do
     it "GET#new redirects to login page" do
       get :new, params: {group_id: group.id, event_id: course.id, event_participation: {person_id: user.id}}
       expect(response).to redirect_to(new_person_session_path)
+    end
+  end
+
+  context "with a member without any role in the event" do
+    before { sign_in(people(:bottom_member)) }
+
+    let(:participation) { applied_participation }
+
+    it "does not cancel the participation of someone else" do
+      expect do
+        put :cancel,
+          params: {
+            group_id: group.id,
+            event_id: course.id,
+            id: participation.id,
+            event_participation: {canceled_at: Time.zone.today}
+          }
+      end.to raise_error(CanCan::AccessDenied)
+      expect(participation.reload.state).to eq "applied"
+      expect(participation.canceled_at).to be_nil
+    end
+
+    %i[reject absent attend assign].each do |action|
+      it "does not #{action} the participation of someone else" do
+        expect do
+          put action, params: {group_id: group.id, event_id: course.id, id: participation.id}
+        end.to raise_error(CanCan::AccessDenied)
+        expect(participation.reload.state).to eq "applied"
+      end
     end
   end
 
@@ -76,8 +110,23 @@ describe Event::ParticipationsController do
       end
     end
 
+    context "participation without application" do
+      let(:participation) { Fabricate(:youth_participation, event: course, state: "assigned") }
+
+      it "PUT cancel lets a layer admin cancel it" do
+        put :cancel,
+          params: {
+            group_id: group.id,
+            event_id: course.id,
+            id: participation.id,
+            event_participation: {canceled_at: Time.zone.today}
+          }
+        expect(participation.reload.state).to eq "canceled"
+      end
+    end
+
     context "state changes" do
-      let(:participation) { Fabricate(:youth_participation, event: course) }
+      let(:participation) { applied_participation }
 
       context "PUT cancel" do
         it "cancels participation" do
