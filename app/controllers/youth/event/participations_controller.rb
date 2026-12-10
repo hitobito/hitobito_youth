@@ -9,6 +9,9 @@ module Youth::Event::ParticipationsController
   included do
     define_model_callbacks :cancel, :reject, :attend, :absent, :assign
 
+    prepend_before_action :load_participation_for_state_change,
+      only: [:cancel, :reject, :absent, :attend, :assign]
+
     alias_method_chain :set_active, :state
 
     after_cancel :refresh_participant_counts
@@ -36,6 +39,10 @@ module Youth::Event::ParticipationsController
   end
 
   private
+
+  def load_participation_for_state_change
+    entry
+  end
 
   def change_state(state, callback_name) # rubocop:todo Metrics/AbcSize
     entry.state = state

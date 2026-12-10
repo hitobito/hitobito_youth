@@ -8,7 +8,8 @@ module Youth::Event::ParticipationAbility
 
   included do
     on(Event::Participation) do
-      permission(:any).may(:cancel, :absent, :assign, :attend).for_participations_full_events
+      permission(:any).may(:cancel, :absent, :assign, :attend)
+        .for_participations_full_events_with_application
       permission(:group_full).may(:cancel, :reject, :absent, :assign, :attend).in_same_group
       permission(:group_and_below_full)
         .may(:cancel, :reject, :absent, :assign, :attend)
@@ -20,7 +21,6 @@ module Youth::Event::ParticipationAbility
       permission(:layer_full).may(:create_tentative).person_in_same_layer
       permission(:layer_and_below_full).may(:create_tentative).person_in_same_layer_or_visible_below
       general(:create_tentative).event_tentative_and_person_in_tentative_group
-      general(:cancel, :reject, :absent, :assign, :attend).if_application
     end
   end
 
@@ -41,6 +41,10 @@ module Youth::Event::ParticipationAbility
 
   def if_application
     event.supports_applications && participation.application_id?
+  end
+
+  def for_participations_full_events_with_application
+    for_participations_full_events && if_application
   end
 
   private
