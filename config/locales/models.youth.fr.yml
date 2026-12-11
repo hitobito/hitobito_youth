@@ -30,13 +30,13 @@ fr:
         canceled_at: Date de radiation
         state: Statut
         states:
-          tentative: Provisorisch
-          applied: Angemeldet
-          assigned: Zugeteilt
-          rejected: Abgelehnt
-          canceled: Abgemeldet
-          attended: Teilgenommen
-          absent: Nicht erschienen
+          tentative: Provisoirement
+          applied: inscrit
+          assigned: Attribué
+          rejected: Refusé
+          canceled: Déconnecté
+          attended: A participé
+          absent: Non publié
 
       person:
         canton: Canton de domicile

@@ -51,14 +51,14 @@ fr:
   events/courses:
     bsv_export_button: BSV Export
     bsv_export_params_missing: Für den BSV Export muss mindestens ein Abschlussdatum (von/bis) angegeben werden.
-    bsv_export_date_invalid: Ungültiges Abschlussdatum (von/bis).
+    bsv_export_date_invalid: Date de fin non valide (du/au).
     bsv_export_date_from_newer_than_date_to: Abschlussdatum von kann nicht neuer als Abschlussdatum bis sein.
     popover_bsv_export:
       export_info: Exportiert eine Kursliste für das BSV. Es werden nur Kurse mit Kursstatus 'Abgeschlossen' exportiert.
-      event_kinds: Kursarten
-      event_kinds_hint: Mit <Ctrl> + Klick können mehrere Kursarten ausgewählt werden.
-      date_from: Abschlussdatum von
-      date_to: Abschlussdatum bis
+      event_kinds: Types de cours
+      event_kinds_hint: En faisant <Ctrl> + Clic, tu peux sélectionner plusieurs types de cours.
+      date_from: Date de fin de
+      date_to: Date de fin jusqu'au
   export/tabular/events/list:
     male_count: Nombre de participants hommes
     female_count: Nombre de participantes femmes
