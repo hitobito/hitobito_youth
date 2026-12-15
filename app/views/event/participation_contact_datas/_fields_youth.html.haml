@@ -5,10 +5,9 @@
 
 - if entry.is_a?(Event::ParticipationContactData)
   = field_set_tag do
-    - if event.show_contact_attr?(:j_s_number)
-      = f.labeled_input_field(:j_s_number)
+    = contact_data_field(f, :j_s_number, event:) { f.labeled_input_field(:j_s_number) }
 
-    - if event.show_contact_attr?(:nationality_j_s)
+    = contact_data_field(f, :nationality_j_s, event:) do
       = f.labeled_collection_select(:nationality_j_s,
                                     Person::NATIONALITIES_J_S,
                                     :to_s, Proc.new { |n| t("activerecord.attributes.person.nationalities_j_s.#{n}") },
