@@ -120,8 +120,8 @@ describe Event::TentativesController do
 
       get :query, params: { group_id: group.id, event_id: course.id, q: 'Bottom' }, format: :js
       expect(json).to have(2).item
-      expect(json.first['label']).to eq 'Bottom Leader, Greattown'
-      expect(json.second['label']).to eq 'Bottom Member, Greattown'
+      expect(json.first['label']).to eq "Bottom Leader, Greattown (#{people(:bottom_leader).id})"
+      expect(json.second['label']).to eq "Bottom Member, Greattown (#{people(:bottom_member).id})"
     end
 
     it "only finds people for which user may update" do
