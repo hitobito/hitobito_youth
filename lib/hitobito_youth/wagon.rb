@@ -78,6 +78,9 @@ module HitobitoYouth
       # serializer
       PersonSerializer.include Youth::PersonSerializer
 
+      # resource
+      Event::ParticipationResource.include Youth::Event::ParticipationResource
+
       # contact account categories (#4359): jubla/cevi/pbs data has heavy use
       # of "Mutter"/"Vater" phone numbers and
       # emails that don't map to any core category.
