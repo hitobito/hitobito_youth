@@ -1,12 +1,12 @@
 [main]
 host = https://www.transifex.com
 
-[o:hitobito:p:hitobito_youth:r:models-youth]
+[o:hitobito:p:hitobito_youth:r:166efd895827914e4a38537f912d3942]
 file_filter = config/locales/models.youth.<lang>.yml
 source_file = config/locales/models.youth.de.yml
 source_lang = de
 
-[o:hitobito:p:hitobito_youth:r:views-youth]
+[o:hitobito:p:hitobito_youth:r:647e61e0d1706c22a6ae0f6430e0c7db]
 file_filter = config/locales/views.youth.<lang>.yml
 source_file = config/locales/views.youth.de.yml
 source_lang = de
