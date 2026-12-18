@@ -70,9 +70,6 @@ describe Event::ParticipationContactDatasController, type: :controller do
 
     it "updates person attributes and redirects to event questions" do
       contact_data_params = {
-        first_name: "Hans",
-        last_name: "Gugger",
-        email: "hans@youth.com",
         nickname: "dude",
         j_s_number: "4242"
       }
